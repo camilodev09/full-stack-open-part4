@@ -9,7 +9,7 @@ const loginUser = async (req,res, next) => {
  try{
   const { username , password} = req.body
 
-  const user =  User.findOne({username})
+  const user = await User.findOne({username})
   const passwordCorrect = 
      user === null ? false:  await bcrypt.compare(password, user.passwordHash)
   
